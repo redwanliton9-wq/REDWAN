@@ -1,0 +1,33 @@
+{
+  "packageId": "com.sas.redtext",
+  "host": "ais-pre-bs52wuvolxhjc73ejoaear-931129504785.asia-southeast1.run.app",
+  "name": "REDTEXT - Live Chat & Call",
+  "launcherName": "REDTEXT",
+  "display": "standalone",
+  "themeColor": "#dc2626",
+  "navigationColor": "#111b21",
+  "navigationColorDark": "#111b21",
+  "navigationDividerColor": "#202c33",
+  "navigationDividerColorDark": "#202c33",
+  "backgroundColor": "#111b21",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-bs52wuvolxhjc73ejoaear-931129504785.asia-southeast1.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-bs52wuvolxhjc73ejoaear-931129504785.asia-southeast1.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "redtext"
+  },
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "orientation": "portrait",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "isChromeOSOnly": false,
+  "minSdkVersion": 24,
+  "enableSiteSettingsShortcut": true
+}

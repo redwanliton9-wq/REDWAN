@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="28" fill="#cc1010" />
+  <rect
+    x="4"
+    y="4"
+    width="120"
+    height="120"
+    rx="24"
+    fill="none"
+    stroke="#ffffff"
+    stroke-opacity="0.32"
+    stroke-width="2.5"
+  />
+  <!-- Left vertical pillar of stylized R -->
+  <path d="M32 28 L42 18 L48 18 L48 84 L32 84 Z" fill="#ffe8e8" />
+  <!-- Right R loop and leg -->
+  <path
+    d="M54 18 H76 C88 18 94 25 94 36 C94 46 88 53 77 55 L95 84 H79 L63 56 H54 V44 H74 C79 44 82 41 82 36 C82 31 79 29 74 29 H54 Z"
+    fill="#ffffff"
+  />
+  <!-- Center diamond accent -->
+  <polygon points="64,33 69,37 64,41 59,37" fill="#ffb8b8" />
+  <!-- Divider bar -->
+  <rect x="18" y="93" width="92" height="2.5" rx="1.25" fill="#ffffff" fill-opacity="0.55" />
+  <!-- Sub label -->
+  <text
+    x="64"
+    y="112"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="10"
+    font-weight="800"
+    letter-spacing="0.8"
+  >
+    ORGANISED BY SAS
+  </text>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "Remix REDTEXT",
+  "description": "Real-time live messaging and high-definition WebRTC audio calling app optimized for Android and Windows.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

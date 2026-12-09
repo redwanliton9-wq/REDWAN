@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="redtext_bg">#111b21</color>
+    <color name="redtext_primary">#dc2626</color>
+    <color name="redtext_accent">#00a884</color>
+</resources>

@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Publicly shareable REDTEXT user display identity without private PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name shown in REDTEXT chats.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "about": {
+          "type": "string",
+          "description": "User status bio.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "avatarColor": {
+          "type": "string",
+          "description": "Hex fallback avatar color.",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Optional inline data URL or photo URL.",
+          "minLength": 0,
+          "maxLength": 200000
+        },
+        "deviceType": {
+          "type": "string",
+          "description": "Device platform identifier.",
+          "enum": ["android", "windows", "web", "mobile", "desktop"]
+        },
+        "authMethod": {
+          "type": "string",
+          "description": "Primary sign-in provider used by this account.",
+          "enum": ["phone", "google", "email"]
+        },
+        "hasPhoneVerified": {
+          "type": "boolean",
+          "description": "Whether the user has verified a phone number via app server OTP."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "about",
+        "avatarColor",
+        "deviceType",
+        "authMethod",
+        "hasPhoneVerified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Owner-only PII record containing verified email and linked phone number.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User email address from Google or Email/Password login.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "description": "Linked international phone number verified by app server OTP.",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "phoneVerifiedAt": {
+          "type": "number",
+          "description": "Epoch milliseconds when OTP phone verification completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": ["uid", "email", "phone", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": {
+        "$ref": "#/entities/PublicProfile"
+      },
+      "description": "Owner-managed public profile metadata synced upon verified login."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": {
+        "$ref": "#/entities/PrivateUserInfo"
+      },
+      "description": "Isolated owner-only PII subcollection (docId = 'info') holding email and phone number."
+    }
+  }
+}
